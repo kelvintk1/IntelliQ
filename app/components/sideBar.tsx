@@ -17,13 +17,13 @@ export default function SideBar() {
 
   return (
     <aside
-      className={`h-full border-r-2 border-[#CA664180] transition-all duration-300
+      className={`h-full flex flex-col justify-between border-r-2 border-[#CA664180] transition-all duration-300
       ${expanded ? "w-58" : "w-24"}`}
     >
+    <div className="">
       {/* LOGO */}
       <div
-        className={`flex items-center px-6 py-4 transition-all duration-300
-        ${expanded ? "gap-6 justify-start" : "justify-center"}`}
+        className={`flex items-center gap-6 justify-start px-6 py-4 transition-all duration-300`}
       >
         <span className="shrink-0 p-2">
           <Image src="/logo.png" alt="logo" width={30} height={30} />
@@ -56,7 +56,7 @@ export default function SideBar() {
           ${expanded ? "rotate-0" : "rotate-180"}`}
         />
       </button>
-
+    </div>
       {/* NAV ITEMS */}
       <nav className="flex flex-col mt-4">
         {navItems.map((item) => {
@@ -66,11 +66,11 @@ export default function SideBar() {
             <div
               key={item.id}
               onClick={() => setActive(item.id)}
-              className="flex items-center gap-1.5 px-6 py-1 cursor-pointer hover:scale-105 transition-all"
+              className="flex items-center px-6 gap-4 cursor-pointer hover:scale-105 transition-all"
             >
               <span
                 className={`shrink-0 p-2 rounded-2xl
-                ${isActive ? "bg-[#CA6641]" : "bg-white"}`}
+                ${isActive ? "bg-[#CA6641]" : ""}`}
               >
                 <Image src={item.icon} alt={item.label} width={25} height={25} />
               </span>
@@ -80,7 +80,7 @@ export default function SideBar() {
                 ${expanded ? "max-w-[200px]" : "max-w-0"}`}
               >
                 <span
-                  className={`block font-semibold whitespace-nowrap transition-all duration-300
+                  className={`block whitespace-nowrap transition-all duration-200 ${isActive ? "font-semibold" : ""}
                   ${expanded ? "opacity-100 translate-x-0 delay-150" : "opacity-0 -translate-x-4"}`}
                 >
                   {item.label}
@@ -119,14 +119,16 @@ export default function SideBar() {
         </div>
 
         {/* PROFILE */}
-        <div className="flex items-center gap-6 px-6 py-2 cursor-pointer hover:scale-105 transition-all">
+        <div 
+        onClick={() => setActive('profile')}
+        className="flex items-center gap-6 px-6 py-2 cursor-pointer hover:scale-105 transition-all">
           <span className="shrink-0">
             <Image
               src="/profilepic.jpg"
               alt="profile"
               width={40}
               height={40}
-              className="rounded-full"
+              className={`rounded-full ${active === "profile" ? "border-2 border-[#CA6641]" : ""}`}
             />
           </span>
 
